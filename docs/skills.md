@@ -12,21 +12,22 @@
 | --- | --- |
 | `agents-progressive-disclosure` | 从 [Caph-dev/agents-progressive-disclosure](https://github.com/Caph-dev/agents-progressive-disclosure) 安装根目录的技能，目标目录名保持不变。 |
 | `api-design-reviewer` | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills/tree/main/engineering/skills/api-design-reviewer) 的 `engineering/skills/api-design-reviewer`。 |
-| `code-review-expert`、`sigma`、`skill-forge` | [sanyuan0704/sanyuan-skills](https://github.com/sanyuan0704/sanyuan-skills) 的 `skills/<技能名>`。 |
+| `code-review-expert`、`sigma` | [sanyuan0704/sanyuan-skills](https://github.com/sanyuan0704/sanyuan-skills) 的 `skills/<技能名>`。 |
+| `skill-forge` | Claude Code 技能制作，取本库 [skills/skill-forge](../skills/skill-forge/SKILL.md)。 |
 | `security-audit` | 从 [Cloudflare 官方仓库](https://github.com/cloudflare/security-audit-skill/tree/HEAD/skills/security-audit) 安装 `skills/security-audit` 完整目录。 |
-| `planning-with-files` | 从 [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) 安装 `.agents/skills/planning-with-files` 到 `~/.agents/skills/`。生命周期 Hooks 可按上游 Codex 指南单独配置。 |
+| `planning-with-files` | 取本库 [skills/planning-with-files](../skills/planning-with-files/SKILL.md)。上游基线及差异见[定制记录](../skills/planning-with-files/CHANGES.md)。 |
 | `shadcn` | [shadcn-ui/ui](https://github.com/shadcn-ui/ui/tree/main/skills/shadcn) 的 `skills/shadcn`。 |
-| `taskmaster` | [lili-luo/aicoding-cookbook](https://github.com/lili-luo/aicoding-cookbook/tree/main/skills/codex/taskmaster) 的 `skills/codex/taskmaster`。 |
+| `taskmaster` | 取本库 [skills/taskmaster](../skills/taskmaster/SKILL.md)。上游基线及差异见[定制记录](../skills/taskmaster/CHANGES.md)。 |
 | `todo-list-csv` | 只安装本库的 [skills/todo-list-csv](../skills/todo-list-csv/SKILL.md)。上游基线和精简内容见[定制记录](../skills/todo-list-csv/CHANGES.md)。 |
-| `terminal-dialog-style` | 中文版来自 [atticus98/codex-turbo](https://github.com/atticus98/codex-turbo/tree/main/templates/cn/skills/terminal-dialog-style) 的 `templates/cn/skills/terminal-dialog-style`。 |
+| `terminal-dialog-style` | 取本库 [skills/terminal-dialog-style](../skills/terminal-dialog-style/SKILL.md)。上游基线及差异见[定制记录](../skills/terminal-dialog-style/CHANGES.md)。 |
 | `ui-ux-pro-max` | 按 [UI UX Pro Max 安装说明](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 安装包含数据和脚本的 Codex 版本，CLI 入口为 `uipro init --ai codex`。需要用户级可用时将完整技能目录放入用户技能目录。 |
 
-GitHub 子目录可用内置 `skill-installer` 安装。例如在 Bash 中安装同一仓库里的三个缺失项：
+GitHub 子目录可用内置 `skill-installer` 安装。例如在 Bash 中安装同一仓库里的两个缺失项：
 
 ```bash
 python "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
   --repo sanyuan0704/sanyuan-skills \
-  --path skills/code-review-expert skills/sigma skills/skill-forge
+  --path skills/code-review-expert skills/sigma
 ```
 
 默认目标为 `$CODEX_HOME/skills/`（未设置时为 `~/.codex/skills/`）。如需复现同一版本，安装时用 `--ref` 指定已验证的上游提交。
