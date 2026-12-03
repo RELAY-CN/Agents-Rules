@@ -1,12 +1,12 @@
 # 基准机 Skills 安装清单
 
-基准机盘点于 2026-12-03。磁盘有 24 个 Skill，当前会话公开 22 个。新机器接入时逐项核对。插件和系统项以宿主实际提供的能力为准。
+新机器接入时按以下 23 个 Skill 逐项核对。插件和系统项以宿主实际提供的能力为准。
 
 ## 系统内置 · 6 项
 
 安装或更新 Codex 后检查系统技能目录。当前会话可用 `imagegen`、`openai-docs`、`skill-creator`、`skill-installer`。另有 `create-statusline`、`review-agent` 安装在基准机的 `.system/`，本次会话未列出。记录各项在目标机器上的实际状态。
 
-## 用户安装 · 12 项
+## 用户安装 · 11 项
 
 | Skill | 来源与安装方式 |
 | --- | --- |
@@ -18,7 +18,6 @@
 | `taskmaster`、`todo-list-csv` | [lili-luo/aicoding-cookbook](https://github.com/lili-luo/aicoding-cookbook) 的 `skills/codex/<技能名>`。 |
 | `terminal-dialog-style` | 中文版来自 [atticus98/codex-turbo](https://github.com/atticus98/codex-turbo/tree/main/templates/cn/skills/terminal-dialog-style) 的 `templates/cn/skills/terminal-dialog-style`。 |
 | `ui-ux-pro-max` | 按 [UI UX Pro Max 安装说明](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 安装包含数据和脚本的 Codex 版本，CLI 入口为 `uipro init --ai codex`。需要用户级可用时将完整技能目录放入用户技能目录。 |
-| `grok-build` | 从 [grok-bridge-rs Releases](https://github.com/luodaoyi/grok-bridge-rs/releases) 获取发布包，按其说明解压到 `~/.agents/skills/grok-build/`。另需已登录的 Grok CLI；用对应平台的 `grok-bridge doctor` 检查，并执行 `hooks install`。 |
 
 GitHub 子目录可用内置 `skill-installer` 安装。例如在 Bash 中安装同一仓库里的三个缺失项：
 
