@@ -1,19 +1,20 @@
 # 基准机 Skills 安装清单
 
-新机器接入时按以下 23 个 Skill 逐项核对。插件和系统项以宿主实际提供的能力为准。
+新机器接入时核对 6 个系统技能、12 个独立用户技能、1 套含 19 个技能的论文写作套件和 6 个插件技能，共 43 项。插件和系统项以宿主实际提供的能力为准。
 
 ## 系统内置 · 6 项
 
 安装或更新 Codex 后检查系统技能目录。当前会话可用 `imagegen`、`openai-docs`、`skill-creator`、`skill-installer`。另有 `create-statusline`、`review-agent` 安装在基准机的 `.system/`，本次会话未列出。记录各项在目标机器上的实际状态。
 
-## 用户安装 · 11 项
+## 用户安装 · 12 项
 
 | Skill | 来源与安装方式 |
 | --- | --- |
 | `agents-progressive-disclosure` | 从 [Caph-dev/agents-progressive-disclosure](https://github.com/Caph-dev/agents-progressive-disclosure) 安装根目录的技能，目标目录名保持不变。 |
 | `api-design-reviewer` | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills/tree/main/engineering/skills/api-design-reviewer) 的 `engineering/skills/api-design-reviewer`。 |
 | `code-review-expert`、`sigma`、`skill-forge` | [sanyuan0704/sanyuan-skills](https://github.com/sanyuan0704/sanyuan-skills) 的 `skills/<技能名>`。 |
-| `security-audit` | 基准机 `~/.codex/skills/security-audit/` 的完整目录。公开上游尚未确认，从基准机取得同一份包后安装，保留配套文档与脚本。 |
+| `security-audit` | 从 [Cloudflare 官方仓库](https://github.com/cloudflare/security-audit-skill/tree/HEAD/skills/security-audit) 安装 `skills/security-audit` 完整目录。 |
+| `planning-with-files` | 从 [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) 安装 `.agents/skills/planning-with-files` 到 `~/.agents/skills/`。生命周期 Hooks 可按上游 Codex 指南单独配置。 |
 | `shadcn` | [shadcn-ui/ui](https://github.com/shadcn-ui/ui/tree/main/skills/shadcn) 的 `skills/shadcn`。 |
 | `taskmaster`、`todo-list-csv` | [lili-luo/aicoding-cookbook](https://github.com/lili-luo/aicoding-cookbook) 的 `skills/codex/<技能名>`。 |
 | `terminal-dialog-style` | 中文版来自 [atticus98/codex-turbo](https://github.com/atticus98/codex-turbo/tree/main/templates/cn/skills/terminal-dialog-style) 的 `templates/cn/skills/terminal-dialog-style`。 |
@@ -27,7 +28,17 @@ python "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/insta
   --path skills/code-review-expert skills/sigma skills/skill-forge
 ```
 
-默认目标为 `$CODEX_HOME/skills/`（未设置时为 `~/.codex/skills/`）。需要与基准机逐文件一致时，用其完整技能目录安装；上游最新版可能已有变化。`security-audit/SKILL.md` 按 UTF-8、LF 计算的基准 SHA-256 为 `928503b4eb74321199fe2f8a8a38ea0f52b7902f49fe6bdfed118fa7a7cada1d`。
+默认目标为 `$CODEX_HOME/skills/`（未设置时为 `~/.codex/skills/`）。如需复现同一版本，安装时用 `--ref` 指定已验证的上游提交。
+
+## 论文写作套件 · 19 项
+
+按 [research-writing-skill 的 Codex 安装指南](https://github.com/Norman-bury/research-writing-skill/blob/HEAD/.codex/INSTALL.md) 安装整套技能，由 `using-research-writing` 按任务选择。基准机通过 `~/.agents/skills/research-writing` 引用上游工作区的 `skills/`。
+
+- 规划与撰写：`using-research-writing`、`brainstorming-research`、`paper-orchestration`、`writing-core`、`writing-chapters`。
+- 证据与实验：`literature-review`、`evidence-driven-writing`、`experiment-results-planning`、`statistical-analysis`。
+- 学科：`writing-humanities`、`writing-law`、`writing-medical`。
+- 环境、图表与排版：`environment-setup`、`figures-python`、`figures-diagram`、`latex-output`。
+- 润色与核验：`prompts-collection`、`peer-review`、`verification`。
 
 ## 宿主插件 · 6 项
 
