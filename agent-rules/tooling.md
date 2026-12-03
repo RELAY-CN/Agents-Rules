@@ -6,6 +6,8 @@
 
 ## 环境初始化
 
+首次接入机器或缺少 FastCtx 工具时，执行 [FastCtx 安装与验收](../docs/fastctx.md)。现有注册可用时直接复用。
+
 - 开始任务时只做与当前任务直接相关的最小环境初始化。
 - 仓库存在 `AGENTS.md`、`项目规范.md`、README、设计文档时，优先阅读相关部分；
   修改 Kotlin/Java 时读取[代码规范](code-style.md)。
