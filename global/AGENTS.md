@@ -79,12 +79,12 @@
 
 - 默认选择满足质量要求的最短路径；轻量任务不强制生成独立 spec、plan 或额外文档。
 - 默认先判断是否可用子代理提速或交叉验证；能安全委派的部分优先委派，主代理负责边界划分、冲突控制、整合与最终验收。
-- 只读任务可直接处理，但结论必须给出证据来源；涉及真实问题排查时优先使用 `systematic-debugging`。
+- 只读任务可直接处理，结论给出证据来源。排查问题时先复现或收集失败证据，再定位根因。
 - 实现任务先判断边界、风险、验证方式与命中 Skills；非平凡 coding 任务应给出短计划，包含根因、影响文件、hotfix vs structural、方案与验证。
 - 新功能、共享逻辑、公共 API、schema、迁移、持久化、并发、跨模块行为、安全或数据完整性边界，必须升级为更严格流程。
 - 单文件或局部小改、目标明确、验证直接、职责边界清晰时，可采用轻量 planning 和定向验证。
-- 默认实现流程为 `brainstorming -> writing-plans -> implementation`；极小改动可采用轻量版，但仍要明确目标、边界、风险与验证。
-- Review 任务使用 `requesting-code-review`；收到 review 意见后使用 `receiving-code-review`；完成前使用 `verification-before-completion`。
+- 实现前明确目标、边界、风险和验证方式，按任务复杂度制定计划。
+- 审查时核对改动和受影响的调用方；收到审查意见后复核证据，完成前执行定向验证。
 - 需求不清时只问会 materially 改变方案的关键问题；能合理假设且风险低时，说明假设后继续推进。
 - 多步任务维护可见进度，任一时刻只保留一个 `in_progress`；发现新信息推翻旧判断时必须主动修正。
 
@@ -227,13 +227,10 @@
 
 ### 默认技能与触发场景
 
-- **`brainstorming`**：实现前的设计澄清、方案比较、边界确认。
-- **`writing-plans`**：在设计已明确后编写实现计划。
-- **`systematic-debugging`**：真实 bug、异常行为、失败原因排查。
-- **`requesting-code-review`**：需要正式代码审查时。
-- **`receiving-code-review`**：收到审查意见并准备处理时。
-- **`verification-before-completion`**：准备声明完成、修复成功、通过验证、可提交或可合并前。
-- **`test-driven-development`**：高风险行为变更、新功能、共享逻辑、明确行为契约任务。
+- **`planning-with-files`**：跨会话调研，保留发现与进度供下次继续。
+- **`taskmaster`**：需要批次、依赖或逐项验收的执行任务。
+- **`todo-list-csv`**：明确需要临时 CSV，或继续维护旧格式的具名清单。
+- **`skill-creator`**：创建和修改 Codex 技能时优先使用内置版本。
 - **`ui-ux-pro-max`**：前端页面、组件、视觉设计、交互设计任务。
 - **`session-wrap`**：会话收尾、阶段性总结时。
 - **`daily-commit-summary`**：提交总结、日报生成时。
@@ -242,10 +239,7 @@
 
 ### 技能组合原则
 
-- 实现类任务默认优先考虑 `brainstorming -> writing-plans`。
-- debug 类任务默认优先使用 `systematic-debugging`。
-- review 类任务默认使用 `requesting-code-review` 或 `receiving-code-review`。
-- 完成前默认执行 `verification-before-completion`。
+- 同一任务的计划和进度使用一种跟踪方式。调试、测试、审查和完成前验证按工程流程执行，使用项目现有工具。
 - 若任务明确命中某专项技能，应在回复中说明本次使用了哪些技能，以及它们分别承担的职责。
 
 ## 环境与项目约定
