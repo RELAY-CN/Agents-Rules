@@ -41,6 +41,8 @@
 - 返回类型为 `Unit` 的函数默认省略 `: Unit`，除非覆写关系、函数类型声明或显式意图有帮助。
 - `.`、`?.`、`::`、可空类型 `?`、区间运算符 `..` 两侧不加空格。
 
+尾随逗号按语言语法使用。Kotlin 多行形参和实参可以保留尾随逗号；Java 方法声明和调用的参数列表不支持尾随逗号。排版沿用本库的 4 空格、120 列和英文测试名。 [Kotlin 编码约定](https://kotlinlang.org/docs/coding-conventions.html) · [Google Java Style](https://google.github.io/styleguide/javaguide.html)
+
 ## 文件与成员组织
 
 - 同一文件中的声明必须语义相关，避免把无关类型或工具函数堆在一起。

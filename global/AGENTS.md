@@ -15,7 +15,7 @@
 ## Skills 与输出风格
 
 - 首次向用户输出前，必须加载 `terminal-dialog-style` skill 并遵循其沟通规范。
-- 开始任务前必须判断是否命中相关 Skills；命中后先读取对应 `SKILL.md`，再按其流程执行。
+- 开始任务时按下文「技能使用规则」和当前会话提供的技能描述判断。用户点名或任务命中时，读取对应 `SKILL.md` 并应用；常规任务无需等用户输入技能名。
 - 按任务复杂度选择最短充分流程，不为轻量任务强行制造重流程。
 - 回复中应说明本次实际使用了哪些 Skills；若应使用的 skill 不存在或不可用，必须明确说明并采用最接近的替代流程。
 
@@ -176,17 +176,34 @@
 
 ## 技能使用规则
 
-### 默认技能与触发场景
+### 编码与审查
 
-- **`planning-with-files`**：跨会话调研，保留发现与进度供下次继续。
-- **`taskmaster`**：需要批次、依赖或逐项验收的执行任务。
-- **`todo-list-csv`**：明确需要临时 CSV，或继续维护旧格式的具名清单。
-- **`skill-creator`**：创建和修改 Codex 技能时优先使用内置版本。
-- **`ui-ux-pro-max`**：前端页面、组件、视觉设计、交互设计任务。
-- **`session-wrap`**：会话收尾、阶段性总结时。
-- **`daily-commit-summary`**：提交总结、日报生成时。
-- **`codex-project-daily-summary`**：项目级日报或跨任务日报时。
-- **`codex-parallel-collab`**：并行开发规划、多 worktree 协作、外部并行任务包输出时。
+- 写代码、修 bug、重构、选择依赖或审查实现时，默认使用 `ponytail:ponytail`。先找项目已有实现，再考虑标准库和现有依赖，选能覆盖需求、调用方和必要验证的最小改动。遵循用户选择的强度；用户关闭 Ponytail 后，在其重新启用前跳过这项默认规则。
+- 审查 diff、提交或 PR 的正确性与改动规模时用 `ponytail:ponytail-review`。专项检查当前 Git 改动的职责划分、SOLID 或可维护性时用 `code-review-expert`。同一审查目标选一个入口。
+- 用户要求全仓质量审查时用 `ponytail:ponytail-audit`；要求防御性安全审计时用 `security-audit`；审查 REST API 设计、版本或兼容性时用 `api-design-reviewer`。
+- 汇总代码中的 `shortcut:` 标记用 `ponytail:ponytail-debt`；查询 Ponytail 自带的基准测试结果用 `ponytail:ponytail-gain`；查询命令和模式用 `ponytail:ponytail-help`。
+
+### 工程工作流与工具
+
+- 首次终端回复加载 `terminal-dialog-style`。跨会话调研或恢复三文件计划用 `planning-with-files`；批次、依赖或逐项验收用 `taskmaster`；用户指定临时 CSV 或已有兼容清单时用 `todo-list-csv`。
+- 设计页面、组件和交互用 `ui-ux-pro-max`；在 shadcn/ui 项目中安装、组合或调试组件用 `shadcn`。生成或编辑位图素材用 `imagegen`。
+- 拆分臃肿的 AGENTS.md 或 CLAUDE.md 用 `agents-progressive-disclosure`。创建或修改 Codex 技能用 `skill-creator`，安装独立技能用 `skill-installer`，为 Claude Code 制作或打包技能用 `skill-forge`。
+- 查询 Codex、ChatGPT Work 的功能与配置或首次接入 OpenAI API 用 `openai-docs`；用户需要分步教学、练习与掌握度反馈时用 `sigma`。
+- 宿主提供时，创建 Codex CLI 状态栏用 `create-statusline`，受委派只读审查指定改动用 `review-agent`。装有团队扩展时，会话收尾用 `session-wrap`，提交日报用 `daily-commit-summary`，项目级日报用 `codex-project-daily-summary`，外部并行规划或多 worktree 任务包用 `codex-parallel-collab`。
+
+### 文档与办公
+
+- 创建、修改或批注 Word 文档用 `documents:documents`；处理 PDF 版式、表单或渲染用 `pdf:pdf`；制作或编辑演示文稿用 `presentations:Presentations`。
+- 制作或分析工作簿、CSV、TSV 或 Google Sheets 用 `spreadsheets:Spreadsheets`；用户指定操作已连接的 Excel 会话时用 `spreadsheets:excel-live-control`。把已有产物做成可复用的个人模板技能用 `template-creator:template-creator`。
+
+### 论文写作
+
+论文任务先用 `research-writing-assistant:using-research-writing`。以下为同套件的技能短名，按当前阶段读取，调用名以会话清单为准。
+
+- 确定选题、方法和结构用 `brainstorming-research`，协调多章节初稿或修订用 `paper-orchestration`，逐章撰写用 `writing-chapters`，正文写作规范与表达用 `writing-core`。
+- 检索和综合文献用 `literature-review`，按证据写引言、背景或相关工作用 `evidence-driven-writing`，设计实验及结果表用 `experiment-results-planning`，选择统计检验和报告结果用 `statistical-analysis`。
+- 人文社科、法学和医学稿件分别用 `writing-humanities`、`writing-law`、`writing-medical`。绘图环境配置用 `environment-setup`，数据图用 `figures-python`，流程图和架构图用 `figures-diagram`，按 LaTeX 模板排版用 `latex-output`。
+- 翻译润色用 `prompts-collection`，投稿前评审用 `peer-review`，声明章节完成或引文已核验前用 `verification`。
 
 ### 技能组合原则
 
@@ -203,6 +220,7 @@
 - 命令因权限、沙箱、网络、写入范围或环境限制而无法完成时，代理应主动申请更高权限或无沙箱执行，并说明原因；不得以猜测代替执行。
 - 若仓库存在 `项目规范.md`、`代码规范.md`、项目级 `AGENTS.md`、README、设计文档，代理必须优先阅读并服从其约束。
 - 修改代码时，应优先遵循项目已有模式、命名风格、模块边界与注释规范，而不是强行引入外来风格。
+- 按规则库总索引「按任务读取」加载所改语言的代码与注释规范。公开契约写在语言能生成文档的位置，核心实现的简体中文注释说明意图、边界或取舍。项目已有的格式化器配置和专属约定优先。
 
 ## 测试策略
 

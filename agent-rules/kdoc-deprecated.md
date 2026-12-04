@@ -39,6 +39,7 @@ KDoc + 代码规范 + Deprecated 批次：
 - 只要签名中存在对应语义，就必须补齐 `@param`、`@return`、`@throws`；正文说明不能替代标签。
 - `@sample` 后必须引用示例函数的全限定名或可解析符号，不要在 `@sample` 标签下直接内嵌 Markdown 代码块。
 - 优先使用 KDoc 内部链接，例如 `[EventChannel.subscribe]`、`[CoroutineContext]`、`[Flow.collect]`。
+- Java 用 `{@link Type#method()}`（含重载时列出参数类型）链接成员，用 `{@code ...}` 标记代码。KDoc 的 `@receiver`、`@property` 和 `@sample` 只用于 Kotlin；Java 自定义标签需有项目文档工具支持。 [KDoc 语法](https://kotlinlang.org/docs/kotlin-doc.html) · [Javadoc 规范](https://docs.oracle.com/en/java/javase/21/docs/specs/javadoc/doc-comment-spec.html)
 
 ## 作者与日期
 
@@ -75,15 +76,16 @@ KDoc + 代码规范 + Deprecated 批次：
 - 说明性 `//` 注释必须单独起行，不要紧贴左大括号，也不要与代码写在同一行。
 
 ```kotlin
-fun a() {
-    // 打印
-    print("")
+fun publishSnapshot() {
+    // 快照发布后仍有读者持有旧列表，因此每次发布都需要复制。
+    publishedSnapshot = pendingItems.toList()
 }
 ```
 
 ## Deprecated 规则
 
 - 需要标记废弃能力时，使用 `@Deprecated` 注解；不要使用 KDoc 的 `@deprecated` 标签重复表达同一语义。
+- Java 废弃 API 同时使用 `@Deprecated` 注解和 Javadoc 的 `@deprecated` 标签。标签用简体中文说明弃用原因和迁移方式，有替代成员时用 `{@link ...}` 指向它。
 - 除兼容迁移、外部契约或分阶段淘汰确有必要外，不要轻易把代码标记为 `@Deprecated`。
 - 新增代码默认不要继续依赖已 `@Deprecated` 的 API；兼容适配必须说明原因、替代方案与后续迁移计划。
 - 处理 `@Deprecated` 时，先迁移仓库内调用点到新实现，再评估是否删除旧入口。

@@ -2,9 +2,11 @@
 
 新机器接入时核对 6 个系统技能、12 个独立用户技能、1 套含 19 个技能的论文写作套件和 12 个插件技能，共 49 项。插件和系统项以宿主实际提供的能力为准。
 
+各技能的适用场景见[全局技能使用规则](../global/AGENTS.md#技能使用规则)。增减基准技能时，同步核对对应的触发场景和会话中的调用名。
+
 ## 系统内置 · 6 项
 
-安装或更新 Codex 后检查系统技能目录。当前会话可用 `imagegen`、`openai-docs`、`skill-creator`、`skill-installer`。另有 `create-statusline`、`review-agent` 安装在基准机的 `.system/`，本次会话未列出。记录各项在目标机器上的实际状态。
+安装或更新 Codex 后核对 `imagegen`、`openai-docs`、`skill-creator`、`skill-installer`、`create-statusline` 和 `review-agent`。系统目录可包含当前会话未开放的技能，分别记录安装状态和会话可用性。
 
 ## 用户安装 · 12 项
 

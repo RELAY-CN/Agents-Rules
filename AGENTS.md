@@ -55,7 +55,12 @@
 | 环境初始化、检索和执行命令 | [工具与检索](agent-rules/tooling.md) |
 | 编辑、危险操作、并发改动与结构性修复 | [安全与编辑](agent-rules/safety.md) |
 | Kotlin 或 Java 源码、命名、资源与并发 | [代码风格](agent-rules/code-style.md) |
-| KDoc、Javadoc、注释与 Deprecated | [文档注释](agent-rules/kdoc-deprecated.md) |
+| Kotlin 或 Java 的文档注释、行注释与 Deprecated | [KDoc 与 Javadoc](agent-rules/kdoc-deprecated.md) |
+| Go（`.go`）及导出 API 的文档注释 | [Go](agent-rules/languages/go.md) |
+| Python（`.py`）及 docstring | [Python](agent-rules/languages/python.md) |
+| JavaScript（`.js`、`.mjs`、`.cjs`）及 Vue 单文件组件 | [JavaScript 与 Vue](agent-rules/languages/javascript.md) |
+| POSIX Shell、Bash（按 shebang 区分） | [Shell](agent-rules/languages/shell.md) |
+| PowerShell（`.ps1`、`.psm1`）及命令帮助 | [PowerShell](agent-rules/languages/powershell.md) |
 | JVM 性能、结构或文档治理 | [治理规则](agent-rules/governance.md) |
 | 判断包装层是否值得保留 | [包装边界](agent-rules/overwrapping.md) |
 | 测试、审查、完成前验证 | [质量与测试](agent-rules/quality-testing.md) |

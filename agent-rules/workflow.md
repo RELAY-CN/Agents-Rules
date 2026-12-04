@@ -7,9 +7,8 @@
 ## Skills 与输出风格
 
 - 首次向用户输出前必须加载 `terminal-dialog-style`，并遵循其终端友好输出规范。
-- 开始任务前判断是否命中相关 Skills；命中后先读取对应 `SKILL.md`，再按其流程执行。
-- 按任务复杂度选择工作方式。跨会话调研使用 `planning-with-files`；批次、依赖或逐项验收使用 `taskmaster`。用户指定临时 CSV 或已有兼容清单时使用本库的 `todo-list-csv`。同一组步骤只维护一份进度记录。
-- 制作或修改 Codex 技能优先使用内置 `skill-creator`。定制第三方技能遵循[安装与维护约定](../docs/skills.md#定制技能的安装与维护)。
+- 按[全局技能使用规则](../global/AGENTS.md#技能使用规则)选择当前会话可用的技能，读取命中项的 `SKILL.md`。编码与审查默认使用 `ponytail:ponytail`，按该规则处理模式选择与专项审查。
+- 同一组步骤只维护一份进度记录。定制第三方技能遵循[安装与维护约定](../docs/skills.md#定制技能的安装与维护)。
 - 回复中说明本次实际使用了哪些 Skills；若应使用的 skill 不存在或不可用，明确说明并采用最接近的替代流程。
 - 若用户要求与技能流程冲突，以用户要求为准；尽量保留技能中不冲突的质量约束。
 
@@ -40,8 +39,7 @@
 - 未经用户明确要求，子任务不得自行 merge、rebase、push、删除 worktree 或清理其他 worktree。
 - 所有子任务完成后必须统一收尾，包括汇总改动、检查冲突面、分析依赖、补充整合修复、运行最终验证并输出 merge plan。
 
-## 专项技能与沟通
+## 技能位置与沟通
 
-- 前端设计使用 `ui-ux-pro-max`。按需使用 `session-wrap` 收尾、`daily-commit-summary` 整理提交、`codex-project-daily-summary` 汇总项目日报、`codex-parallel-collab` 规划外部并行。
 - 个人技能从 `~/.codex/skills/` 等会话声明的位置读取；项目可另设 `.codex/skills/`。
 - 执行任务说明进度与验证，分析任务先给结论、依据与权衡。多行代码、命令和日志使用带语言标识的代码块。
