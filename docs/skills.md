@@ -1,6 +1,6 @@
 # 基准机 Skills 安装清单
 
-新机器接入时核对 6 个系统技能、12 个独立用户技能、1 套含 19 个技能的论文写作套件和 6 个插件技能，共 43 项。插件和系统项以宿主实际提供的能力为准。
+新机器接入时核对 6 个系统技能、12 个独立用户技能、1 套含 19 个技能的论文写作套件和 12 个插件技能，共 49 项。插件和系统项以宿主实际提供的能力为准。
 
 ## 系统内置 · 6 项
 
@@ -20,7 +20,7 @@
 | `taskmaster` | 取本库 [skills/taskmaster](../skills/taskmaster/SKILL.md)。上游基线及差异见[定制记录](../skills/taskmaster/CHANGES.md)。 |
 | `todo-list-csv` | 只安装本库的 [skills/todo-list-csv](../skills/todo-list-csv/SKILL.md)。上游基线和精简内容见[定制记录](../skills/todo-list-csv/CHANGES.md)。 |
 | `terminal-dialog-style` | 取本库 [skills/terminal-dialog-style](../skills/terminal-dialog-style/SKILL.md)。上游基线及差异见[定制记录](../skills/terminal-dialog-style/CHANGES.md)。 |
-| `ui-ux-pro-max` | 按 [UI UX Pro Max 安装说明](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 安装包含数据和脚本的 Codex 版本，CLI 入口为 `uipro init --ai codex`。需要用户级可用时将完整技能目录放入用户技能目录。 |
+| `ui-ux-pro-max` | 在临时目录运行 `npx --yes --package ui-ux-pro-max-cli@2.15.0 -- uipro init --ai codex`。该版生成七个技能目录，复现本清单时取其中完整的 `.agents/skills/ui-ux-pro-max/` 放入用户技能目录，包含 `data/` 和 `scripts/`。[上游安装说明](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
 
 GitHub 子目录可用内置 `skill-installer` 安装。例如在 Bash 中安装同一仓库里的两个缺失项：
 
@@ -55,9 +55,9 @@ python "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/insta
 - 环境、图表与排版：`environment-setup`、`figures-python`、`figures-diagram`、`latex-output`。
 - 润色与核验：`prompts-collection`、`peer-review`、`verification`。
 
-## 宿主插件 · 6 项
+## 宿主插件 · 12 项技能
 
-在目标机器的 Codex 插件管理中安装或启用对应插件。基准机来源为 `openai-primary-runtime`。插件的工具、连接器和技能一起由宿主管理。
+以下五个插件来自 `openai-primary-runtime`，共提供六个技能。在目标机器的 Codex 插件管理中安装或启用，工具、连接器和技能一起由宿主管理。
 
 | 插件 | 会话中的 Skill |
 | --- | --- |
@@ -66,6 +66,20 @@ python "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/insta
 | presentations | `presentations:Presentations` |
 | spreadsheets | `spreadsheets:Spreadsheets`、`spreadsheets:excel-live-control` |
 | template-creator | `template-creator:template-creator` |
+
+### Ponytail
+
+Ponytail 来自作者维护的独立插件市场。按[上游 Codex 安装说明](https://github.com/DietrichGebert/ponytail/blob/main/INSTALL.md#codex)注册市场、安装插件并查看状态：
+
+```bash
+codex plugin marketplace add DietrichGebert/ponytail
+codex plugin add ponytail@ponytail
+codex plugin list --marketplace ponytail --json
+```
+
+确认 `ponytail@ponytail` 的 `installed` 和 `enabled` 都为 `true`。在新会话中输入 `$ponytail:ponytail-help` 可查看用法。同一命名空间下还有 `ponytail`、`ponytail-review`、`ponytail-audit`、`ponytail-debt` 和 `ponytail-gain`。
+
+自动加载和模式跟踪需要 Node.js。在 Codex 的 `/hooks` 中查看插件声明的事件，按需审阅并信任后开启新会话。5.3.3 版声明了 `SessionStart`、`UserPromptSubmit` 和 `SubagentStart`。桌面应用安装插件后需重启。
 
 ## 验收
 

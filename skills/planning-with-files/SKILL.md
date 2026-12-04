@@ -28,7 +28,7 @@ hooks:
         - type: command
           command: "SH=\"${CLAUDE_SKILL_DIR}/scripts/skill-hook.sh\"; [ -f \"$SH\" ] || SH=$(ls \"$HOME/.claude/skills/planning-with-files/scripts/skill-hook.sh\" \"$HOME/.claude/plugins/marketplaces/planning-with-files/scripts/skill-hook.sh\" 2>/dev/null | head -1); [ -n \"$SH\" ] && [ -f \"$SH\" ] && sh \"$SH\" --event=precompact; exit 0"
 metadata:
-  version: "3.29.3"
+  version: "3.29.4"
 ---
 
 # 跨会话调研
@@ -43,6 +43,8 @@ metadata:
 sh "$PWF_SKILL_DIR/scripts/init-session.sh"
 ```
 
-命名任务可把名称作为参数，使用脚本输出的实际 `PLAN_ID`。保留原生 `### Phase N: Name` 和 `**Status:** pending/in_progress/complete` 标记（每阶段只填一种状态）。按阶段更新发现和进度，修改阶段结构后运行 `check-complete.sh --validate <选定的 task_plan.md>`。PowerShell 对应 `init-session.ps1` 和 `check-complete.ps1 -Validate -PlanFile <文件>`。已有记录保留原地。
+命名任务可把名称作为参数，使用脚本输出的实际 `PLAN_ID`。保留原生 `### Phase N: Name` 和 `**Status:** pending/in_progress/complete` 标记（每阶段只填一种状态）。逐项验证后勾选，阶段内的清单全部核实后再标为 `complete`。延期事项在清单外写明原因及后续安排。
+
+按阶段更新发现和进度，修改阶段结构后运行 `check-complete.sh --validate <选定的 task_plan.md>`。PowerShell 对应 `init-session.ps1` 和 `check-complete.ps1 -Validate -PlanFile <文件>`。已有记录保留原地。
 
 需要宿主集成、自动化模式或完整性校验时读 [Hooks 与可选模式](references/hooks.md)。显式查看本机历史时读[恢复说明](references/recovery.md)。
