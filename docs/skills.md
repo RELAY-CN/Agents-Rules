@@ -1,6 +1,6 @@
 # 基准机 Skills 安装清单
 
-新机器接入时核对 6 个系统技能、12 个独立用户技能、1 套含 19 个技能的论文写作套件和 12 个插件技能，共 49 项。插件和系统项以宿主实际提供的能力为准。
+新机器接入时核对 6 个系统技能、11 个独立用户技能、1 套含 19 个技能的论文写作套件和 12 个插件技能，共 48 项。插件和系统项以宿主实际提供的能力为准。
 
 各技能的适用场景见[全局技能使用规则](../global/AGENTS.md#技能使用规则)。增减基准技能时，同步核对对应的触发场景和会话中的调用名。
 
@@ -17,7 +17,7 @@
 | `code-review-expert`、`sigma` | [sanyuan0704/sanyuan-skills](https://github.com/sanyuan0704/sanyuan-skills) 的 `skills/<技能名>`。 |
 | `skill-forge` | Claude Code 技能制作，取本库 [skills/skill-forge](../skills/skill-forge/SKILL.md)。 |
 | `security-audit` | 从 [Cloudflare 官方仓库](https://github.com/cloudflare/security-audit-skill/tree/HEAD/skills/security-audit) 安装 `skills/security-audit` 完整目录。 |
-| `planning-with-files` | 取本库 [skills/planning-with-files](../skills/planning-with-files/SKILL.md)。上游基线及差异见[定制记录](../skills/planning-with-files/CHANGES.md)。 |
+| `planning-with-files` | 由 Magpie Library 管理并安装到 Codex。本库不再复制该技能目录，避免与 `C:\Users\Dr\.codex\skills\planning-with-files` 的 canonical 安装重复。 |
 | `shadcn` | [shadcn-ui/ui](https://github.com/shadcn-ui/ui/tree/main/skills/shadcn) 的 `skills/shadcn`。 |
 | `taskmaster` | 取本库 [skills/taskmaster](../skills/taskmaster/SKILL.md)。上游基线及差异见[定制记录](../skills/taskmaster/CHANGES.md)。 |
 | `todo-list-csv` | 只安装本库的 [skills/todo-list-csv](../skills/todo-list-csv/SKILL.md)。上游基线和精简内容见[定制记录](../skills/todo-list-csv/CHANGES.md)。 |
@@ -80,6 +80,18 @@ codex plugin list --marketplace ponytail --json
 ```
 
 确认 `ponytail@ponytail` 的 `installed` 和 `enabled` 都为 `true`。在新会话中输入 `$ponytail:ponytail-help` 可查看用法。同一命名空间下还有 `ponytail`、`ponytail-review`、`ponytail-audit`、`ponytail-debt` 和 `ponytail-gain`。
+
+## Magpie MCP 与技能边界
+
+启用 Magpie 后，三个 MCP 的覆盖范围如下。
+
+| MCP | 可覆盖的场景 | 仍需保留的技能能力 |
+| --- | --- | --- |
+| `magpie-memory` | 跨会话记忆、用户偏好和项目事实的检索与保存 | 需要项目内 `task_plan.md`、`findings.md`、`progress.md` 的文件化计划时使用 `planning-with-files` |
+| `magpie-mailbox` | 代理间消息、频道读取和等待 | `taskmaster` 的逐项验收、依赖关系和批次状态 |
+| `magpie-sessions` | 搜索和读取本机代理历史会话 | 文件化证据、计划和验收记录仍按任务使用对应技能 |
+
+因此，Magpie MCP 不会替代 `terminal-dialog-style`、`todo-list-csv`、`skill-forge` 或 `agents-progressive-disclosure`。`planning-with-files` 的 canonical 安装由 Magpie 管理，规则库只保留使用边界，不再维护第二份目录。
 
 自动加载和模式跟踪需要 Node.js。在 Codex 的 `/hooks` 中查看插件声明的事件，按需审阅并信任后开启新会话。5.3.3 版声明了 `SessionStart`、`UserPromptSubmit` 和 `SubagentStart`。桌面应用安装插件后需重启。
 

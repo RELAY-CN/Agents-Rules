@@ -11,6 +11,8 @@ description: 使用 RELAY-CN Agents-Rules 规则库处理 Codex 代理规则、�
 
 本 skill 默认只读。不要因为发现问题、提出建议或执行其他项目任务而修改本 skill 的任何文件。只有用户明确要求修改 `agents-rules` skill 或这份规则库时才可以编辑。得到该明确要求后，修改必须在验证后创建符合仓库规范的 commit，并 push 到 `origin/main`，完成 push 前不要声称修改已交付。
 
+本 skill 兼容 Magpie。宿主提供 `magpie-memory` 时，用它保存和检索跨会话记忆；用 `magpie-mailbox` 进行代理间消息和等待；用 `magpie-sessions` 搜索和读取历史会话。它们只替代各自的记忆、协作和会话检索场景，需要项目内可审阅的计划、证据或逐项验收时仍按需使用 `planning-with-files` 或 `taskmaster`。
+
 ## 使用流程
 
 1. 确认当前加载的 skill 根目录。它应包含 `.git`、`SKILL.md` 和本仓库的规则文件。
@@ -19,6 +21,8 @@ description: 使用 RELAY-CN Agents-Rules 规则库处理 Codex 代理规则、�
    ```powershell
    pwsh -NoLogo -NoProfile -File <skill-root>/scripts/update-skill.ps1
    ```
+
+   脚本在仓库已是最新或成功快进后都会运行 `scripts/sync-global.mjs`，把发布版 `global/AGENTS.md` 同步到当前 Codex 配置目录，并保留 Magpie 的外层标记和标记外个人规则。
 
    其他环境可先执行等价的 `git fetch origin main`，只有工作树干净且 `HEAD` 落后于 `origin/main` 时才使用 `git pull --ff-only origin main`。
 

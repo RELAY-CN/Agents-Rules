@@ -17,6 +17,15 @@ function Invoke-Git {
     return @($output)
 }
 
+function Invoke-GlobalSync {
+    $script = Join-Path $skillRoot 'scripts/sync-global.mjs'
+    $output = & node $script 2>&1
+    if ($LASTEXITCODE -ne 0) {
+        throw "全局规则同步失败`n$($output -join [Environment]::NewLine)"
+    }
+    $output | ForEach-Object { Write-Output $_ }
+}
+
 try {
     $changes = @(Invoke-Git @('status', '--porcelain'))
     if ($changes.Count -gt 0) {
@@ -33,6 +42,7 @@ try {
 
     if ($local -eq $remote) {
         Write-Output "agents-rules 已是最新：$local"
+        Invoke-GlobalSync
         exit 0
     }
 
@@ -42,6 +52,7 @@ try {
         Invoke-Git @('pull', '--ff-only', $Remote, $Branch) | ForEach-Object { Write-Output $_ }
         $updated = (Invoke-Git @('rev-parse', 'HEAD')).Trim()
         Write-Output "agents-rules 已更新到：$updated"
+        Invoke-GlobalSync
         exit 0
     }
 

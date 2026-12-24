@@ -185,7 +185,7 @@
 
 ### 工程工作流与工具
 
-- 首次终端回复加载 `terminal-dialog-style`。跨会话调研或恢复三文件计划用 `planning-with-files`；批次、依赖或逐项验收用 `taskmaster`；用户指定临时 CSV 或已有兼容清单时用 `todo-list-csv`。
+- 首次终端回复加载 `terminal-dialog-style`。跨会话调研或恢复三文件计划用 `planning-with-files`；批次、依赖或逐项验收用 `taskmaster`；用户指定临时 CSV 或已有兼容清单时用 `todo-list-csv`。宿主提供 Magpie MCP 时，`magpie-memory` 负责跨会话记忆，`magpie-mailbox` 负责代理间消息与等待，`magpie-sessions` 负责搜索和读取历史会话。它们只覆盖相应场景，需要项目内可审阅的计划、证据或逐项验收时仍使用对应技能。
 - 设计页面、组件和交互用 `ui-ux-pro-max`；在 shadcn/ui 项目中安装、组合或调试组件用 `shadcn`。生成或编辑位图素材用 `imagegen`。
 - 拆分臃肿的 AGENTS.md 或 CLAUDE.md 用 `agents-progressive-disclosure`。创建或修改 Codex 技能用 `skill-creator`，安装独立技能用 `skill-installer`，为 Claude Code 制作或打包技能用 `skill-forge`。
 - 查询 Codex、ChatGPT Work 的功能与配置或首次接入 OpenAI API 用 `openai-docs`；用户需要分步教学、练习与掌握度反馈时用 `sigma`。
