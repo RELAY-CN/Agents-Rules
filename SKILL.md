@@ -13,6 +13,8 @@ description: 使用 RELAY-CN Agents-Rules 规则库处理 Codex 代理规则、�
 
 本 skill 兼容 Magpie。宿主提供 `magpie-memory` 时，用它保存和检索跨会话记忆；用 `magpie-mailbox` 进行代理间消息和等待；用 `magpie-sessions` 搜索和读取历史会话。它们只替代各自的记忆、协作和会话检索场景，需要项目内可审阅的计划、证据或逐项验收时仍按需使用 `planning-with-files` 或 `taskmaster`。
 
+使用 Goal 时读取[Goal 使用](agent-rules/workflow.md#goal-使用)，核对创建条件、额度参数和状态更新方式。
+
 ## 使用流程
 
 1. 确认当前加载的 skill 根目录。它应包含 `.git`、`SKILL.md` 和本仓库的规则文件。
