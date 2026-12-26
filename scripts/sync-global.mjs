@@ -26,11 +26,10 @@ try {
   const last = text.indexOf(end);
   let next;
   if (first < 0 && last < 0) {
-    // 首次接入时收编已有的相同基线；个人规则和 FastCtx 管理段留在共享段外。
-    const fastctx = text.indexOf('<!-- fastctx:begin -->');
-    const local = (fastctx < 0 ? text : text.slice(0, fastctx)).replaceAll('\r\n', '\n').trim();
+    // 首次接入时收编已有的相同基线，并保留独立的个人规则。
+    const local = text.replaceAll('\r\n', '\n').trim();
     const adopted = local && (source === local || source.startsWith(local + '\n'));
-    const extra = adopted ? (fastctx < 0 ? '' : text.slice(fastctx)) : text;
+    const extra = adopted ? '' : text;
     next = managed + (extra ? '\n' + extra : '');
   } else {
     const header = /^<!-- agents-rules:begin ([0-9a-f]{64}) -->\r?\n/.exec(text.slice(first));

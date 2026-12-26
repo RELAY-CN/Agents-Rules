@@ -17,8 +17,8 @@ description: 使用 RELAY-CN Agents-Rules 规则库处理 Codex 代理规则、�
 
 ## 使用流程
 
-1. 确认当前加载的 skill 根目录。它应包含 `.git`、`SKILL.md` 和本仓库的规则文件。
-2. 运行更新脚本。Windows 使用 PowerShell 7：
+1. 确认当前加载的 skill 根目录。Magpie Library 中的安装副本可能不含 `.git`，不要直接对这种副本运行 Git 命令或更新脚本。优先定位其记录的源仓库工作树；没有可用工作树时，在系统临时目录克隆 `https://github.com/RELAY-CN/Agents-Rules.git`，检查 `origin/main` 后再继续。
+2. 仅在真实 Git 工作树中运行更新脚本。Windows 使用 PowerShell 7：
 
    ```powershell
    pwsh -NoLogo -NoProfile -File <skill-root>/scripts/update-skill.ps1
@@ -30,7 +30,7 @@ description: 使用 RELAY-CN Agents-Rules 规则库处理 Codex 代理规则、�
 
 3. 更新成功或确认已是最新后，按任务需要读取 `AGENTS.md`、`agent-rules/`、`global/AGENTS.md`、项目专属规则和相关 `README`。只读取与当前任务相关的文件。
 4. 发现规则有问题时，先报告文件、行号、影响和建议。等待用户明确要求修改后再编辑规则库。
-5. 用户明确要求修改本 skill 时，先检查调用方和受影响文档，再做最小改动。完成定向验证、扫描 diff、创建中文提交信息的 commit，并执行 `git push origin main`。push 失败时如实报告失败原因和本地提交状态。
+5. 用户明确要求修改本 skill 时，先检查调用方和受影响文档，再做最小改动。完成定向验证、扫描 diff、创建中文提交信息的 commit，并执行 `git push origin main`。修改在 Magpie Library 中安装的 skill 时，推送成功后运行 `magpie library skill update agents-rules` 和 `magpie library sync` 发布到本机；push 失败时如实报告失败原因和本地提交状态。
 
 ## 更新脚本的停止条件
 

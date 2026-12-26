@@ -26,7 +26,7 @@
 )
 ```
 
-上述命令将 [全局基线](global/AGENTS.md) 同步到当前 Codex 配置目录，优先采用 `CODEX_HOME`，默认使用 `~/.codex`。首次写入会备份已有文件；个人附加规则和 FastCtx 管理段保留。遇到并发锁时等待当前同步结束再重试。
+上述命令将 [全局基线](global/AGENTS.md) 同步到当前 Codex 配置目录，优先采用 `CODEX_HOME`，默认使用 `~/.codex`。首次写入会备份已有文件，个人附加规则保留。遇到并发锁时等待当前同步结束再重试。
 
 规则快进后，若已安装的定制技能目录有变化，按 [定制技能的安装与维护](docs/skills.md#定制技能的安装与维护) 将已发布版本同步到本机。第三方更新由规则库所有者主动发起。同次更新若包含 `agents/*.toml`，按[角色配置](docs/agents.md)同步已接入的本机角色。
 
@@ -70,4 +70,4 @@
 
 将[统一项目入口](templates/AGENTS.md)原样放在业务项目根目录。多个项目通用的条款维护在 `agent-rules/`，仅适用一个项目的条款维护在 `<项目名>/agent-rules/`，并在该目录的 README 中登记读取条件。调整查找流程时，同步模板和已接入项目的入口。
 
-首次使用这台机器，或当前宿主找不到 FastCtx 时，按 [FastCtx 安装与验收](docs/fastctx.md) 检查已有安装、补齐配置并实际读取文件。新机器或新项目按[首次接入提示词](templates/bootstrap.md)和[本机 Skills 清单](docs/skills.md)完成其余接入步骤。用户纠正规则、明确长期偏好，或任务中反复出现可复核的做法时，在本轮收尾执行[规则维护提示词](templates/maintain-rules.md)。
+新机器或新项目按[首次接入提示词](templates/bootstrap.md)和[本机 Skills 清单](docs/skills.md)完成接入。用户纠正规则、明确长期偏好，或任务中反复出现可复核的做法时，在本轮收尾执行[规则维护提示词](templates/maintain-rules.md)。
