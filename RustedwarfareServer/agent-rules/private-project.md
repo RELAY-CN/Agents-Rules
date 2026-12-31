@@ -13,6 +13,8 @@
 - 两个目录分别是独立私有 Git 仓库：DrXPlugin 使用 `git@github.com:RELAY-CN/IronCore-Plugin_DrXPlugin.git`，
   Rank 使用 `git@github.com:RELAY-CN/IronCore-Plugin_RankPlugin.git`。按需克隆到上述目录；不得将模块源码或 Git 数据加入公开主仓库。
 - 公共核心不得直接依赖上述模块的实现类；私有模块依赖公共核心。
+- DrXPlugin 和 Rank 独立纳入构建。两者直接调用 Server-Core 的 `Cz88IpLocationQuery` 查询 CZ88 原始地域文本，不经 `OptionalServerModules` 转发，也不建立私有模块间的构建依赖。
+  Server-Core 的 `Cz88IpLocationLookup` 继续服务异步 `IPCountry` 查询，语义不同，不替换为同步原文查询。
 - `startrelaydiversion` 命令由 DrXPlugin 注册；公开核心仅提供通用网络监听入口。
 - 私有模块按当前核心版本一起编译，显式使用 Kotlin friendPaths 访问既有 internal 扩展契约；不承诺跨版本二进制兼容，不为搬模块批量开放宿主内部状态。
 - 启动时仅加载实际存在的可选模块。模块缺失属于合法公开部署；存在但损坏、初始化失败必须暴露真实错误。
